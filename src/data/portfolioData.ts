@@ -41,6 +41,7 @@ export const FLAGSHIP_PROJECTS: ProjectDossier[] = [
       'Decoupled audio engine state management with local metadata indexing, gapless playback hooks, and zero ad/tracking SDK dependencies.',
     technologies: ['Flutter', 'Dart', 'Audio Service', 'Cross-Platform'],
     repoUrl: 'https://github.com/MohammedNihadv/Euphony',
+    liveUrl: 'https://euphony.fedaration.in/',
     status: 'OPEN SOURCE',
   },
   {
@@ -68,7 +69,7 @@ export const FLAGSHIP_PROJECTS: ProjectDossier[] = [
     architectureNote:
       'Ticket layout engine, operator console with flicker-free sync, crew settlement auditing, and strict endpoint validation.',
     technologies: ['Django', 'React', 'PostgreSQL', 'REST API'],
-    liveUrl: 'https://fedaration.in/',
+    liveUrl: 'https://dotbus.fedaration.in/',
     status: 'PRODUCTION',
   },
   {
@@ -82,7 +83,7 @@ export const FLAGSHIP_PROJECTS: ProjectDossier[] = [
     architectureNote:
       'Fine-grained RBAC middleware, immutable payment history ledgers, and responsive resident/warden dashboards.',
     technologies: ['Node.js', 'React', 'PostgreSQL', 'RBAC'],
-    liveUrl: 'https://fedaration.in/',
+    liveUrl: 'https://hostel.fedaration.in/',
     status: 'DEPLOYED',
   },
   {
@@ -111,6 +112,7 @@ export const FLAGSHIP_PROJECTS: ProjectDossier[] = [
       'Clean component catalog indexing, lazy-loaded high-DPI product visuals, and semantic accessible keyboard navigation.',
     technologies: ['HTML5', 'CSS3', 'JavaScript', 'UI Systems'],
     repoUrl: 'https://github.com/MohammedNihadv/Brightify-Ecommerce-Lighting-Platform',
+    liveUrl: 'https://brightify.online/',
     status: 'SHIPPED',
   },
 ];
@@ -126,6 +128,7 @@ export const ARCHIVE_REPOS: ProjectDossier[] = [
     architectureNote: 'Responsive merchandising layout with structured category filtering.',
     technologies: ['HTML5', 'CSS3', 'JavaScript'],
     repoUrl: 'https://github.com/MohammedNihadv/Brightify-Ecommerce-Lighting-Platform',
+    liveUrl: 'https://brightify.online/',
     image: './images/project_brightify.png',
     status: 'ARCHIVE',
   },

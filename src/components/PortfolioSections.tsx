@@ -199,25 +199,27 @@ export function PortfolioSections({
                   ))}
                 </div>
 
-                <div className="dossier-actions">
-                  {project.repoUrl ? (
+                <div className="dossier-actions" style={{ gap: 14, flexWrap: 'wrap' }}>
+                  {project.liveUrl && (
                     <a
                       className="dossier-link"
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <span>Visit Live Site</span>
+                      <ArrowUpRight size={14} />
+                    </a>
+                  )}
+                  {project.repoUrl && (
+                    <a
+                      className="dossier-link"
+                      style={{ color: project.liveUrl ? 'var(--text-muted)' : undefined }}
                       href={project.repoUrl}
                       target="_blank"
                       rel="noreferrer"
                     >
-                      <span>View Repository</span>
-                      <ArrowUpRight size={14} />
-                    </a>
-                  ) : (
-                    <a
-                      className="dossier-link"
-                      href={project.liveUrl || CONTACT_LINKS.fedaration}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      <span>Fedaration Platform</span>
+                      <span>{project.liveUrl ? 'GitHub' : 'View Repository'}</span>
                       <ArrowUpRight size={14} />
                     </a>
                   )}
