@@ -43,8 +43,28 @@ export default function App() {
     return 'dark';
   });
   const [activeSystem, setActiveSystem] = useState<string | null>(null);
+  const [activeNav, setActiveNav] = useState<'work' | 'architecture' | 'security' | 'contact'>('work');
 
   usePortfolioMotion(rootRef);
+
+  const scrollToTarget = (targetId: string, navKey?: 'work' | 'architecture' | 'security' | 'contact') => {
+    if (navKey) setActiveNav(navKey);
+    const el = document.getElementById(targetId);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    if (window.location.hash) {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+  };
+
+  useEffect(() => {
+    if (window.location.hash) {
+      const id = window.location.hash.slice(1);
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+  }, []);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -56,6 +76,7 @@ export default function App() {
   const handleSelectSystem = (id: string, scroll = false) => {
     setActiveSystem(id);
     if (scroll) {
+      setActiveNav('work');
       const el = document.getElementById(`dossier-${id}`);
       if (el) {
         el.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -73,6 +94,7 @@ export default function App() {
             className="vault-dome-plate"
             src="./assets/plates/vault-dome.png"
             alt="Topological violet crystalline wireframe dome horizon"
+            fetchPriority="high"
           />
           <VaultDomeCanvas theme={theme} activeSystem={activeSystem} />
         </figure>
@@ -82,24 +104,61 @@ export default function App() {
             className="brand-mark-plate"
             src="./assets/plates/brand-mark.png"
             alt="MHD NIHAD isometric geometric monogram"
+            fetchPriority="high"
           />
         </figure>
 
-        <a className="region-brand-wordmark" data-region="brand-wordmark" href="#home">
+        <a
+          className="region-brand-wordmark"
+          data-region="brand-wordmark"
+          href="./"
+          onClick={(e) => {
+            e.preventDefault();
+            scrollToTarget('home');
+          }}
+        >
           MHD NIHAD
         </a>
 
         <nav className="region-nav-links" data-region="nav-links" aria-label="Primary navigation">
-          <a className="nav-item-link is-active" href="#work">
+          <a
+            className={`nav-item-link${activeNav === 'work' ? ' is-active' : ''}`}
+            href="./"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToTarget('work', 'work');
+            }}
+          >
             Work
           </a>
-          <a className="nav-item-link" href="#architecture">
+          <a
+            className={`nav-item-link${activeNav === 'architecture' ? ' is-active' : ''}`}
+            href="./"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToTarget('architecture', 'architecture');
+            }}
+          >
             Architecture
           </a>
-          <a className="nav-item-link" href="#security">
+          <a
+            className={`nav-item-link${activeNav === 'security' ? ' is-active' : ''}`}
+            href="./"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToTarget('security', 'security');
+            }}
+          >
             Security
           </a>
-          <a className="nav-item-link" href="#contact">
+          <a
+            className={`nav-item-link${activeNav === 'contact' ? ' is-active' : ''}`}
+            href="./"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToTarget('contact', 'contact');
+            }}
+          >
             Contact
           </a>
         </nav>
@@ -173,7 +232,14 @@ export default function App() {
 
         <div className="hero-cta-group">
           <div className="region-cta-explore" data-region="cta-explore">
-            <a className="cta-btn cta-btn-primary" href="#work">
+            <a
+              className="cta-btn cta-btn-primary"
+              href="./"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToTarget('work', 'work');
+              }}
+            >
               <span>Explore Systems</span>
               <ChevronRight size={14} strokeWidth={2.4} />
             </a>
@@ -187,15 +253,39 @@ export default function App() {
           </div>
         </div>
 
-        <a className="dossier-peek-card region-dossier-peek-1" data-region="dossier-peek-1" href="#dossier-euphony">
+        <a
+          className="dossier-peek-card region-dossier-peek-1"
+          data-region="dossier-peek-1"
+          href="./"
+          onClick={(e) => {
+            e.preventDefault();
+            handleSelectSystem('euphony', true);
+          }}
+        >
           <span>PROJECT DOSSIER</span>
           <span className="peek-badge">EUPHONY</span>
         </a>
-        <a className="dossier-peek-card region-dossier-peek-2" data-region="dossier-peek-2" href="#dossier-fedaration-erp">
+        <a
+          className="dossier-peek-card region-dossier-peek-2"
+          data-region="dossier-peek-2"
+          href="./"
+          onClick={(e) => {
+            e.preventDefault();
+            handleSelectSystem('fedaration-erp', true);
+          }}
+        >
           <span>PROJECT DOSSIER</span>
           <span className="peek-badge">FEDARATION ERP</span>
         </a>
-        <a className="dossier-peek-card region-dossier-peek-3" data-region="dossier-peek-3" href="#dossier-dotbus">
+        <a
+          className="dossier-peek-card region-dossier-peek-3"
+          data-region="dossier-peek-3"
+          href="./"
+          onClick={(e) => {
+            e.preventDefault();
+            handleSelectSystem('dotbus', true);
+          }}
+        >
           <span>PROJECT DOSSIER</span>
           <span className="peek-badge">DOTBUS</span>
         </a>
@@ -205,6 +295,7 @@ export default function App() {
         <PortfolioSections
           activeSystem={activeSystem}
           onSelectSystem={(id) => setActiveSystem(id)}
+          onNavigate={scrollToTarget}
         />
       </main>
     </div>

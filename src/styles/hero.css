@@ -728,3 +728,29 @@
     display: none;
   }
 }
+
+@media (min-width: 1680px) {
+  .region-brand-wordmark {
+    font-size: 18px;
+  }
+  .nav-item-link {
+    font-size: 15px;
+  }
+  .sys-top-row {
+    font-size: 11px;
+  }
+  .sys-name {
+    font-size: 13px;
+  }
+  .sys-meta {
+    font-size: 10px;
+  }
+  .node-label-badge {
+    height: 22px;
+    padding: 0 9px;
+    font-size: 11.5px;
+  }
+  .cta-btn {
+    font-size: 13.5px;
+  }
+}

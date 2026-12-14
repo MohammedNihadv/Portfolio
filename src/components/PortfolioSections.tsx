@@ -28,6 +28,7 @@ import {
 interface PortfolioSectionsProps {
   activeSystem: string | null;
   onSelectSystem: (id: string) => void;
+  onNavigate: (targetId: string, navKey?: 'work' | 'architecture' | 'security' | 'contact') => void;
 }
 
 type FilterOption = 'All' | 'Full-Stack' | 'Mobile' | 'Web' | 'Security';
@@ -35,6 +36,7 @@ type FilterOption = 'All' | 'Full-Stack' | 'Mobile' | 'Web' | 'Security';
 export function PortfolioSections({
   activeSystem,
   onSelectSystem,
+  onNavigate,
 }: PortfolioSectionsProps) {
   const [filter, setFilter] = useState<FilterOption>('All');
   const [showArchive, setShowArchive] = useState(false);
@@ -584,11 +586,51 @@ export function PortfolioSections({
             <span>© 2026 MHD NIHAD · Fedaration Technologies. Built with React &amp; Three.js.</span>
           </div>
           <div className="footer-links">
-            <a href="#work">Work</a>
-            <a href="#architecture">Architecture</a>
-            <a href="#security">Security</a>
-            <a href="#contact">Contact</a>
-            <a className="back-top-btn" href="#home" aria-label="Scroll back to top">
+            <a
+              href="./"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('work', 'work');
+              }}
+            >
+              Work
+            </a>
+            <a
+              href="./"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('architecture', 'architecture');
+              }}
+            >
+              Architecture
+            </a>
+            <a
+              href="./"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('security', 'security');
+              }}
+            >
+              Security
+            </a>
+            <a
+              href="./"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('contact', 'contact');
+              }}
+            >
+              Contact
+            </a>
+            <a
+              className="back-top-btn"
+              href="./"
+              aria-label="Scroll back to top"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('home');
+              }}
+            >
               <ArrowUp size={15} />
             </a>
           </div>
