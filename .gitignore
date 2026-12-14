@@ -1,0 +1,25 @@
+# Dependencies & build output
+node_modules/
+dist/
+dist-ssr/
+*.local
+*.tsbuildinfo
+
+# Environment files
+.env
+.env.*
+
+# Editor & OS
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+
+# AI agent config & skill files (do not commit)
+.agents/
+.claude/
+AGENTS.md
+CLAUDE.md
+chat_history.md
+skills-lock.json
+.impeccable/
