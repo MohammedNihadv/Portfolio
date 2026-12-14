@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { ChevronRight, Download, Moon, Sun } from 'lucide-react';
 import { VaultDomeCanvas } from './components/VaultDomeCanvas';
 import { PortfolioSections } from './components/PortfolioSections';
+import { MagneticWrap } from './components/MagneticButton';
+import { SignalWaveform } from './components/SignalWaveform';
 import { usePortfolioMotion } from './hooks/usePortfolioMotion';
 
 interface TelemetryItem {
@@ -86,6 +88,9 @@ export default function App() {
 
   return (
     <div ref={rootRef}>
+      <div className="scroll-progress-track" aria-hidden="true">
+        <div className="scroll-progress-bar" />
+      </div>
       <header className="hero-stage" id="home" data-phase="full">
         <div className="hero-topbar-bg" aria-hidden="true" />
 
@@ -232,24 +237,28 @@ export default function App() {
 
         <div className="hero-cta-group">
           <div className="region-cta-explore" data-region="cta-explore">
-            <a
-              className="cta-btn cta-btn-primary"
-              href="./"
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToTarget('work', 'work');
-              }}
-            >
-              <span>Explore Systems</span>
-              <ChevronRight size={14} strokeWidth={2.4} />
-            </a>
+            <MagneticWrap className="magnetic-fill">
+              <a
+                className="cta-btn cta-btn-primary"
+                href="./"
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToTarget('work', 'work');
+                }}
+              >
+                <span>Explore Systems</span>
+                <ChevronRight size={14} strokeWidth={2.4} />
+              </a>
+            </MagneticWrap>
           </div>
 
           <div className="region-cta-cv" data-region="cta-cv">
-            <a className="cta-btn cta-btn-secondary" href="./images/cv.jpg" download="Mohammed_Nihad_CV.jpg">
-              <Download size={14} strokeWidth={2} />
-              <span>Download CV</span>
-            </a>
+            <MagneticWrap className="magnetic-fill">
+              <a className="cta-btn cta-btn-secondary" href="./images/cv.jpg" download="Mohammed_Nihad_CV.jpg">
+                <Download size={14} strokeWidth={2} />
+                <span>Download CV</span>
+              </a>
+            </MagneticWrap>
           </div>
         </div>
 
@@ -292,6 +301,7 @@ export default function App() {
       </header>
 
       <main>
+        <SignalWaveform />
         <PortfolioSections
           activeSystem={activeSystem}
           onSelectSystem={(id) => setActiveSystem(id)}

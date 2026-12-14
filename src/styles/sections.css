@@ -773,3 +773,263 @@
     padding: 24px 20px;
   }
 }
+
+/* Fedaration Motion & Graphics Additions */
+.signal-waveform-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 12px 32px 0;
+  pointer-events: none;
+}
+
+.signal-waveform-svg {
+  display: block;
+  overflow: visible;
+}
+
+.trace-divider {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.trace-svg {
+  width: 100%;
+  height: 18px;
+  display: block;
+}
+
+.trace-label {
+  flex-shrink: 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+/* Pointer spotlight glow on cards (--mx / --my tracked dynamically) */
+.dossier-card,
+.arch-card,
+.security-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.telemetry-card {
+  overflow: hidden;
+}
+
+.dossier-card::before,
+.arch-card::before,
+.security-card::before,
+.telemetry-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(167, 139, 250, 0.14),
+    transparent 65%
+  );
+  transition: opacity 0.25s ease;
+  z-index: 0;
+}
+
+.dossier-card > *,
+.arch-card > *,
+.security-card > *,
+.telemetry-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.dossier-card:hover::before,
+.arch-card:hover::before,
+.security-card:hover::before,
+.telemetry-card:hover::before {
+  opacity: 1;
+}
+
+/* Seamless Marquee Strip */
+.tech-marquee-band {
+  margin-top: 38px;
+  width: 100%;
+  overflow: hidden;
+  border-top: 1px solid rgba(72, 48, 129, 0.28);
+  border-bottom: 1px solid rgba(72, 48, 129, 0.28);
+  padding: 14px 0;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
+}
+
+.tech-marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 28px;
+  animation: marqueeScroll 34s linear infinite;
+}
+
+.tech-marquee-band:hover .tech-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.marquee-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--beacon-bright);
+  box-shadow: 0 0 8px var(--beacon-bright);
+}
+
+/* Fedaration Convergence Diagram */
+.convergence-box {
+  display: grid;
+  grid-template-columns: auto minmax(100px, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+  background: var(--panel);
+  border: 1px solid var(--border-muted);
+  border-radius: 10px;
+}
+
+.convergence-lanes {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 136px;
+}
+
+.convergence-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--void-raised);
+  border: 1px solid var(--border-muted);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.convergence-svg {
+  width: 100%;
+  height: 136px;
+  display: block;
+}
+
+.convergence-flow-line {
+  animation: curveFlow 1.8s linear infinite;
+}
+
+@keyframes curveFlow {
+  0% {
+    stroke-dashoffset: 24;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.convergence-pulse-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ringExpand 2.4s ease-out infinite;
+}
+
+@keyframes ringExpand {
+  0% {
+    opacity: 0.65;
+    transform: scale(0.8);
+  }
+  80%,
+  100% {
+    opacity: 0;
+    transform: scale(1.65);
+  }
+}
+
+.convergence-outcome {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 999px;
+  background: var(--panel-hi);
+  border: 1px solid var(--beacon-bright);
+  color: var(--beacon-bright);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Fix Chrome autofill dark obsidian input background */
+.field-group input:-webkit-autofill,
+.field-group input:-webkit-autofill:hover,
+.field-group input:-webkit-autofill:focus,
+.field-group textarea:-webkit-autofill {
+  -webkit-text-fill-color: var(--text);
+  -webkit-box-shadow: 0 0 0 100px var(--void-raised) inset;
+  box-shadow: 0 0 0 100px var(--void-raised) inset;
+  caret-color: var(--text);
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+@media (max-width: 768px) {
+  .signal-waveform-wrap,
+  .trace-divider {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  .convergence-box {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .convergence-lanes {
+    flex-direction: row;
+    flex-wrap: wrap;
+    height: auto;
+    gap: 8px;
+  }
+  .convergence-svg {
+    height: 64px;
+  }
+  .convergence-outcome {
+    justify-self: start;
+  }
+}

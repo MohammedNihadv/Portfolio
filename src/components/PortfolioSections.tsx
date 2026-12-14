@@ -24,6 +24,10 @@ import {
   SECURITY_MODULES,
   type ProjectDossier,
 } from '../data/portfolioData';
+import { TraceLine } from './TraceLine';
+import { TechMarquee } from './TechMarquee';
+import { ConvergenceDiagram } from './ConvergenceDiagram';
+import { MagneticWrap } from './MagneticButton';
 
 interface PortfolioSectionsProps {
   activeSystem: string | null;
@@ -232,6 +236,8 @@ export function PortfolioSections({
         </div>
       </section>
 
+      <TraceLine label="02 / ARCHITECTURE" />
+
       {/* SECTION 2: SYSTEMS ARCHITECTURE */}
       <section className="section-band" id="architecture" aria-labelledby="arch-heading">
         <div className="section-header">
@@ -272,7 +278,11 @@ export function PortfolioSections({
             </article>
           ))}
         </div>
+
+        <TechMarquee />
       </section>
+
+      <TraceLine label="03 / SECURITY" />
 
       {/* SECTION 3: CYBERSECURITY PRACTICE */}
       <section className="section-band" id="security" aria-labelledby="security-heading">
@@ -353,6 +363,8 @@ export function PortfolioSections({
         </div>
       </section>
 
+      <TraceLine label="04 / FEDARATION" />
+
       {/* SECTION 4: ABOUT & FOUNDER PROFILE */}
       <section className="section-band" id="about" aria-labelledby="about-heading">
         <div className="about-grid">
@@ -375,6 +387,8 @@ export function PortfolioSections({
               transit fleet telemetry, and hospitality platforms while researching offensive and
               defensive security practices.
             </p>
+
+            <ConvergenceDiagram />
 
             <div className="about-meta-row">
               <div className="about-stat">
@@ -415,6 +429,8 @@ export function PortfolioSections({
           </div>
         </div>
       </section>
+
+      <TraceLine label="05 / CONNECT" />
 
       {/* SECTION 5: CONTACT TRANSMISSION */}
       <section className="section-band" id="contact" aria-labelledby="contact-heading">
@@ -571,10 +587,12 @@ export function PortfolioSections({
               </div>
             )}
 
-            <button type="submit" className="submit-btn" disabled={sending}>
-              <Send size={14} />
-              <span>{sending ? 'Sending...' : 'Send Message'}</span>
-            </button>
+            <MagneticWrap>
+              <button type="submit" className="submit-btn" disabled={sending}>
+                <Send size={14} />
+                <span>{sending ? 'Sending...' : 'Send Message'}</span>
+              </button>
+            </MagneticWrap>
           </form>
         </div>
       </section>
