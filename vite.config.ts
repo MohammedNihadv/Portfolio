@@ -9,9 +9,17 @@ function copyPortfolioAssets() {
     closeBundle() {
       const root = process.cwd()
       const dist = resolve(root, 'dist')
-      for (const dir of ['assets/plates', 'fonts', 'images']) {
-        const src = resolve(root, dir)
-        const dest = resolve(dist, dir)
+      for (const item of [
+        'assets/plates',
+        'fonts',
+        'images',
+        'favicon.ico',
+        'favicon-16x16.png',
+        'favicon-32x32.png',
+        'apple-touch-icon.png',
+      ]) {
+        const src = resolve(root, item)
+        const dest = resolve(dist, item)
         if (existsSync(src)) {
           cpSync(src, dest, { recursive: true })
         }
