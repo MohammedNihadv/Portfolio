@@ -1,0 +1,282 @@
+/* HudScrollIndex — Precision Vernier Caliper & Curved-Arc Kinetic Section HUD */
+.hud-scroll-index {
+  --hud-tick-line: rgba(255, 255, 255, 0.34);
+  --hud-tick-minor: rgba(255, 255, 255, 0.16);
+  --hud-tick-num: #828191;
+  --hud-active-text: #f7f7f8;
+  --hud-active-glow: rgba(167, 139, 250, 0.65);
+  --hud-past-text: #a78bfa;
+  --hud-upcoming-text: #828191;
+  --hud-accent: #8b5cf6;
+  --hud-accent-glow: rgba(139, 92, 246, 0.85);
+  --hud-aura-core: rgba(139, 92, 246, 0.38);
+  --hud-aura-mid: rgba(109, 40, 217, 0.14);
+  --hud-crosshair: #f7f7f8;
+  --hud-crosshair-glow: rgba(167, 139, 250, 0.85);
+  --hud-rail-fade: rgba(10, 10, 26, 0.35);
+
+  position: fixed;
+  right: 0;
+  top: 76px;
+  bottom: 20px;
+  z-index: 50;
+  width: 220px;
+  user-select: none;
+  pointer-events: none;
+  display: none;
+}
+
+.hud-scroll-index[data-theme='light'],
+[data-theme='light'] .hud-scroll-index {
+  --hud-tick-line: rgba(19, 11, 41, 0.28);
+  --hud-tick-minor: rgba(19, 11, 41, 0.12);
+  --hud-tick-num: #685f85;
+  --hud-active-text: #130b29;
+  --hud-active-glow: rgba(109, 40, 217, 0.28);
+  --hud-past-text: #5b21b6;
+  --hud-upcoming-text: #685f85;
+  --hud-accent: #6d28d9;
+  --hud-accent-glow: rgba(109, 40, 217, 0.68);
+  --hud-aura-core: rgba(109, 40, 217, 0.24);
+  --hud-aura-mid: rgba(124, 58, 237, 0.09);
+  --hud-crosshair: #6d28d9;
+  --hud-crosshair-glow: rgba(109, 40, 217, 0.45);
+  --hud-rail-fade: rgba(248, 247, 252, 0.45);
+}
+
+@media (min-width: 1024px) {
+  .hud-scroll-index {
+    display: block;
+  }
+}
+
+.hud-rail {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.hud-purple-aura {
+  position: absolute;
+  right: -28px;
+  top: -48px;
+  width: 108px;
+  height: 96px;
+  border-radius: 999px;
+  background: radial-gradient(
+    circle,
+    var(--hud-aura-core) 0%,
+    var(--hud-aura-mid) 48%,
+    transparent 74%
+  );
+  filter: blur(18px);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.hud-labels-nav {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 58px;
+  pointer-events: none;
+}
+
+.hud-section-btn {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  overflow: visible;
+  pointer-events: none;
+  outline: none;
+}
+
+.hud-section-btn::after {
+  content: '';
+  position: absolute;
+  right: -6px;
+  top: calc(var(--hud-hit-y, 0px) - 11px);
+  width: var(--hud-hit-w, 120px);
+  height: 22px;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.hud-char {
+  position: absolute;
+  left: 0;
+  top: -6px;
+  width: 14px;
+  margin-left: -7px;
+  display: inline-block;
+  text-align: center;
+  font-size: 10.5px;
+  line-height: 1;
+  text-transform: uppercase;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--hud-upcoming-text);
+  transform-origin: center center;
+  will-change: transform, filter, opacity;
+  transition: color 0.18s ease, text-shadow 0.18s ease;
+  pointer-events: none;
+}
+
+.hud-section-btn.is-active .hud-char {
+  font-family: 'Bricolage Grotesque', 'Vend Sans', sans-serif;
+  font-weight: 700;
+  color: var(--hud-active-text);
+  text-shadow: 0 0 18px var(--hud-active-glow);
+}
+
+.hud-section-btn.is-past .hud-char {
+  color: var(--hud-past-text);
+  font-weight: 600;
+}
+
+.hud-section-btn.is-upcoming .hud-char {
+  color: var(--hud-upcoming-text);
+  font-weight: 500;
+}
+
+.hud-section-btn:hover .hud-char {
+  color: var(--hud-accent);
+  text-shadow: 0 0 12px var(--hud-active-glow);
+}
+
+.hud-scrub-track {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 58px;
+  pointer-events: auto;
+  cursor: ns-resize;
+  touch-action: none;
+  background: linear-gradient(to left, var(--hud-rail-fade), transparent 90%);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+
+.hud-tick-row {
+  position: absolute;
+  right: 0;
+  left: 0;
+  top: 0;
+  height: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.hud-tick-num {
+  position: absolute;
+  right: 20px;
+  top: 0;
+  transform: translateY(-50%);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: var(--hud-tick-num);
+  letter-spacing: 0.05em;
+  transition: opacity 0.12s ease;
+}
+
+.hud-tick-line {
+  position: absolute;
+  right: 0;
+  top: 0;
+  transform: translateY(-50%);
+  height: 1px;
+  display: block;
+}
+
+.hud-tick-line.is-major {
+  background-color: var(--hud-tick-line);
+}
+
+.hud-tick-line.is-minor {
+  background-color: var(--hud-tick-minor);
+}
+
+.hud-purple-needle {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.hud-purple-pct {
+  position: absolute;
+  right: 24px;
+  top: 0;
+  transform: translateY(-50%);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: var(--hud-accent);
+  text-shadow: 0 0 10px var(--hud-accent-glow);
+}
+
+.hud-purple-bar {
+  position: absolute;
+  right: 0;
+  top: 0;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 2px;
+  background-color: var(--hud-accent);
+  box-shadow: 0 0 12px var(--hud-accent-glow);
+  display: block;
+  border-radius: 1px;
+}
+
+.hud-crosshair {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 0;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: opacity 0.15s ease;
+}
+
+.hud-crosshair-h {
+  position: absolute;
+  right: 0;
+  top: 0;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 1.5px;
+  background-color: var(--hud-crosshair);
+  box-shadow: 0 0 8px var(--hud-crosshair-glow);
+  display: block;
+}
+
+.hud-crosshair-v {
+  position: absolute;
+  right: 28px;
+  top: 0;
+  transform: translateY(-50%);
+  width: 1.5px;
+  height: 14px;
+  background-color: var(--hud-crosshair);
+  box-shadow: 0 0 6px var(--hud-crosshair-glow);
+  display: block;
+}

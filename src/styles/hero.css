@@ -2,15 +2,10 @@
   position: relative;
   width: 100%;
   aspect-ratio: 1344 / 756;
-  background-color: var(--void);
-  background-image:
-    var(--glow-horizon),
-    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size:
-    100% 100%,
-    64px 64px,
-    64px 64px;
+  min-height: 100svh;
+  background-color: transparent;
+  background-image: var(--glow-horizon);
+  background-size: 100% 100%;
   overflow: hidden;
 }
 
@@ -33,40 +28,42 @@
 /* Vault dome plate + live WebGL overlay */
 .region-vault-dome {
   position: absolute;
-  left: var(--r-vault-dome-x);
-  top: var(--r-vault-dome-y);
-  width: var(--r-vault-dome-w);
-  height: var(--r-vault-dome-h);
-  padding: 0 4.6%;
+  left: 0;
+  top: 40%;
+  width: 100%;
+  height: 60%;
+  padding: 0;
   margin: 0;
   z-index: 2;
   pointer-events: none;
   -webkit-mask-image:
-    radial-gradient(ellipse 92% 94% at 50% 62%, #000 54%, rgba(0, 0, 0, 0.55) 78%, transparent 98%);
+    radial-gradient(ellipse 84% 92% at 50% 68%, #000 38%, rgba(0, 0, 0, 0.48) 68%, transparent 94%);
   mask-image:
-    radial-gradient(ellipse 92% 94% at 50% 62%, #000 54%, rgba(0, 0, 0, 0.55) 78%, transparent 98%);
+    radial-gradient(ellipse 84% 92% at 50% 68%, #000 38%, rgba(0, 0, 0, 0.48) 68%, transparent 94%);
 }
 
 .vault-dome-plate {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  object-position: center bottom;
-  opacity: 0.94;
+  object-fit: cover;
+  object-position: center 26%;
+  mix-blend-mode: screen;
+  filter: contrast(1.18) brightness(0.95);
+  opacity: 0.9;
 }
 
 [data-theme='light'] .vault-dome-plate {
   opacity: 0.28;
   mix-blend-mode: multiply;
-  filter: invert(1) hue-rotate(192deg) saturate(1.45) contrast(1.08);
+  filter: invert(1) hue-rotate(192deg) saturate(1.45) contrast(1.14);
 }
 
 .vault-dome-webgl {
   position: absolute;
-  inset: 0 4.6%;
+  inset: 0;
   pointer-events: none;
-  opacity: 0.78;
+  opacity: 0.82;
   transition: opacity 0.35s ease;
 }
 

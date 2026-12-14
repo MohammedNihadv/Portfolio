@@ -4,6 +4,7 @@ import { VaultDomeCanvas } from './components/VaultDomeCanvas';
 import { PortfolioSections } from './components/PortfolioSections';
 import { MagneticWrap } from './components/MagneticButton';
 import { SignalWaveform } from './components/SignalWaveform';
+import { HudScrollIndex } from './components/HudScrollIndex';
 import { usePortfolioMotion } from './hooks/usePortfolioMotion';
 
 interface TelemetryItem {
@@ -88,6 +89,7 @@ export default function App() {
 
   return (
     <div ref={rootRef}>
+      <HudScrollIndex theme={theme} />
       <div className="scroll-progress-track" aria-hidden="true">
         <div className="scroll-progress-bar" />
       </div>

@@ -24,7 +24,6 @@ import {
   SECURITY_MODULES,
   type ProjectDossier,
 } from '../data/portfolioData';
-import { TraceLine } from './TraceLine';
 import { TechMarquee } from './TechMarquee';
 import { ConvergenceDiagram } from './ConvergenceDiagram';
 import { MagneticWrap } from './MagneticButton';
@@ -236,8 +235,6 @@ export function PortfolioSections({
         </div>
       </section>
 
-      <TraceLine label="02 / ARCHITECTURE" />
-
       {/* SECTION 2: SYSTEMS ARCHITECTURE */}
       <section className="section-band" id="architecture" aria-labelledby="arch-heading">
         <div className="section-header">
@@ -281,8 +278,6 @@ export function PortfolioSections({
 
         <TechMarquee />
       </section>
-
-      <TraceLine label="03 / SECURITY" />
 
       {/* SECTION 3: CYBERSECURITY PRACTICE */}
       <section className="section-band" id="security" aria-labelledby="security-heading">
@@ -363,8 +358,6 @@ export function PortfolioSections({
         </div>
       </section>
 
-      <TraceLine label="04 / FEDARATION" />
-
       {/* SECTION 4: ABOUT & FOUNDER PROFILE */}
       <section className="section-band" id="about" aria-labelledby="about-heading">
         <div className="about-grid">
@@ -429,8 +422,6 @@ export function PortfolioSections({
           </div>
         </div>
       </section>
-
-      <TraceLine label="05 / CONNECT" />
 
       {/* SECTION 5: CONTACT TRANSMISSION */}
       <section className="section-band" id="contact" aria-labelledby="contact-heading">

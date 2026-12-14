@@ -1,8 +1,8 @@
-/* Global section container & rhythm */
+/* Global section container & rhythm (transparent so 64px architectural grid spans cleanly through the bottom) */
 .portfolio-content {
   position: relative;
   z-index: 20;
-  background-color: var(--void);
+  background-color: transparent;
 }
 
 .section-band {
@@ -22,11 +22,10 @@
 
 .section-header {
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 20px;
-  margin-bottom: 40px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 36px;
 }
 
 .section-code {
@@ -52,7 +51,7 @@
 
 .section-lead {
   margin: 0;
-  max-width: 520px;
+  max-width: 64ch;
   font-size: 15px;
   line-height: 1.6;
   color: var(--text-muted);
@@ -356,14 +355,15 @@
 /* Security Posture Section */
 .security-grid {
   display: grid;
-  grid-template-columns: 1.25fr 1fr;
-  gap: 24px;
-  align-items: start;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: stretch;
 }
 
 .security-cards {
   display: grid;
-  gap: 18px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
 }
 
 .security-card {
@@ -519,13 +519,14 @@
 .contact-grid {
   display: grid;
   grid-template-columns: 1fr 1.35fr;
-  gap: 32px;
-  align-items: start;
+  gap: 24px;
+  align-items: stretch;
 }
 
 .contact-channels {
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   gap: 12px;
 }
 
@@ -677,8 +678,13 @@
 /* Footer */
 .site-footer {
   border-top: 1px solid var(--border-muted);
-  background: var(--void-raised);
+  background: rgba(7, 4, 17, 0.72);
+  backdrop-filter: blur(8px);
   padding: 28px 32px;
+}
+
+[data-theme='light'] .site-footer {
+  background: rgba(239, 236, 249, 0.76);
 }
 
 .footer-inner {
@@ -745,7 +751,7 @@
   .arch-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .security-grid,
+  .security-cards,
   .contact-grid {
     grid-template-columns: 1fr;
   }
